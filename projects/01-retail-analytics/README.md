@@ -8,7 +8,7 @@ November 2011 had £1.50m in positive sales across 2,769 invoices. I used monthl
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+Open [retail.sql](../../sql/retail.sql) for the monthly query and [run.py](../../run.py) for cleaning and SQLite loading. Run [vscode.ipynb](vscode.ipynb) with **Run All** to check and plot the saved monthly sales table. Running the full analysis is a separate step described below; the chart notebook does not reload raw invoices. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/01-code.png)
 

@@ -2,7 +2,7 @@
 
 Install the Microsoft Python and Jupyter extensions, install `requirements-notebooks.txt` in your Python environment, then open this repository folder in VS Code. Open a project notebook, select your Python kernel and choose **Run All**. Charts render directly below the code.
 
-These notebooks redraw and validate the committed analysis reports. They do not rerun model selection or retrain the models. The original scripts and full-analysis instructions remain on each project page. R and Excel are excluded from the VS Code notebooks: use the R project in its R environment and the workbook in Microsoft Excel. Their original code, workbook and application screenshots are preserved on their project pages.
+These notebooks redraw and validate the committed analysis reports. They do not rerun model selection or retrain the models. The original scripts and full-analysis instructions remain on each project page. The R notebook launches real base R through `Rscript` and displays its figures inline. Install R first; PATH and standard Windows installations are supported. Excel remains in Microsoft Excel, with its original workbook, native charts and application screenshots.
 
 Saved notebook outputs make the results inspectable on GitHub too. Screenshots below were captured from the actual VS Code application; they are not mockups.
 
@@ -44,7 +44,13 @@ Open the [original Excel project](../../projects/04-excel-bike-operations/README
 
 ## 06 R Bioinformatics
 
-Use the [original R project](../../projects/06-r-bioinformatics/README.md) in its R environment. Its PCA, volcano plot and R screenshots remain there.
+Open the [R notebook](../../projects/06-r-bioinformatics/vscode.ipynb) to run the R plotting functions and view both figures in VS Code. The [project page](../../projects/06-r-bioinformatics/README.md) also keeps the original R application views.
+
+[R source screenshot](06-code.png)
+
+![R-generated PCA in VS Code](06-notebook.png)
+
+![R-generated volcano plot in VS Code](06-volcano.png)
 
 ## 07 Pasilla Rnaseq
 

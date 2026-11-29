@@ -6,6 +6,18 @@ I compared ALL and AML samples in the preprocessed Golub microarray dataset: **3
 
 **Tools:** Base R · Welch tests · PCA
 
+## R plots in VS Code
+
+Open [vscode.ipynb](vscode.ipynb) in VS Code, select a Python kernel and choose **Run All**. The notebook launches the real R runtime with `Rscript`, runs [plot_results.R](plot_results.R) and displays the PCA and volcano-style figures inline. Install R and the [notebook dependencies](../../requirements-notebooks.txt) first. R is detected on PATH or in the standard Windows installation folder.
+
+This redraw reads the saved R analysis tables; it does not repeat the feature tests. Run [analyze.R](analyze.R) for the full analysis. The volcano horizontal axis remains the supplied-scale mean difference, not log2 fold change. The original R application views below remain available too.
+
+![R plotting code opened in VS Code](../../docs/vscode/06-code.png)
+
+![PCA produced by R and displayed in VS Code](../../docs/vscode/06-notebook.png)
+
+![Volcano plot produced by R and displayed in VS Code](../../docs/vscode/06-volcano.png)
+
 ## The sample view
 
 I selected the 500 most variable features, centered and scaled them, then ran PCA across samples. [The code](analyze.R#L32-L35) uses `prcomp`; group labels only supply the plot colors:

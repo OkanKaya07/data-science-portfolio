@@ -37,7 +37,7 @@ My current courses cover deep learning, optimization, simulation techniques and 
 
 ## Run locally
 
-The Python and SQL projects have `vscode.ipynb` notebooks with inline charts and saved outputs. The R project stays in its R environment, and the Excel project stays in Microsoft Excel. Open it in VS Code and choose **Run All**. Install `requirements-notebooks.txt` for this option. [Notebook setup and screenshots](docs/vscode/README.md).
+The Python, SQL and R projects have `vscode.ipynb` notebooks with inline charts and saved outputs. The R notebook executes real R through `Rscript`; the Excel project stays in Microsoft Excel. Open it in VS Code and choose **Run All**. Install `requirements-notebooks.txt` for this option. [Notebook setup and screenshots](docs/vscode/README.md).
 
 [VS Code notebooks, code and charts](docs/vscode/README.md)
 

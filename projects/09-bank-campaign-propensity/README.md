@@ -10,7 +10,7 @@ How many observed subscriptions fall into the highest-scored **15%** of a later 
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+Open [analyze.py](analyze.py) for time-based validation and the fixed 15% capacity policy. Run [vscode.ipynb](vscode.ipynb) in VS Code to compare the saved full-holdout and selected-contact subscription rates. This redraw validates the saved summary; it neither retrains the ranking model nor estimates causal uplift. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/09-code.png)
 

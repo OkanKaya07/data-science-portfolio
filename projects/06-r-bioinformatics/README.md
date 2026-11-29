@@ -6,12 +6,6 @@ I compared ALL and AML samples in the preprocessed Golub microarray dataset: **3
 
 **Tools:** Base R · Welch tests · PCA
 
-## Code and chart in VS Code
-
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
-
-![R bioinformatics code and chart in VS Code](../../docs/vscode/06-notebook.png)
-
 ## The sample view
 
 I selected the 500 most variable features, centered and scaled them, then ran PCA across samples. [The code](analyze.R#L32-L35) uses `prcomp`; group labels only supply the plot colors:
@@ -29,7 +23,11 @@ With the repository root as the working directory, run this in the R console:
 source("projects/06-r-bioinformatics/analyze.R")
 ```
 
+![R console showing the source command, passed validation checks and expression summary](r-console.jpg)
+
 The console prints the counts and variance shares saved in [summary.csv](reports/summary.csv). This plot uses the scores from that R session:
+
+[![Sample PCA in the R Graphics window beside the R console](r-pca.jpg)](reports/pca.png)
 
 PC1 explains **19.97%** and PC2 **12.41%** of variance among the selected scaled features, **32.38%** together. Nearby points have similar expression profiles in these two dimensions.
 
@@ -43,10 +41,6 @@ The results include mean differences and nominal 95% Welch confidence intervals.
 
 ### Volcano-style plot in R
 
-![R plotting source in VS Code](../../docs/vscode/06-code.png)
-
-![R-generated volcano plot in VS Code](../../docs/vscode/06-volcano.png)
-
 The volcano-style view places the **mean expression difference (AML minus ALL)** on the horizontal axis and **−log₁₀(BH-adjusted p)** on the vertical axis. It uses the supplied expression scale, so the horizontal values must not be read as log₂ fold changes. The horizontal reference marks adjusted p = 0.05; the plot does not add an arbitrary fold-change cutoff.
 
 The [R plotting functions](plot_results.R) redraw the saved statistics in an R session. From the repository root:
@@ -56,6 +50,10 @@ source("projects/06-r-bioinformatics/plot_results.R")
 show_pca()
 show_volcano()
 ```
+
+![R volcano plotting code](r-volcano-code.jpg)
+
+[![Volcano-style expression comparison displayed in R](r-volcano.jpg)](reports/volcano.png)
 
 ![Volcano-style plot of all 3,051 expression features](reports/volcano.png)
 

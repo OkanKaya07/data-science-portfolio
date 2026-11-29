@@ -8,7 +8,7 @@ Of the 4,338 identified customers, a group of 1,652 accounts for **84.95% of ide
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+The RFM construction, scaling and clustering are in [run.py](../../run.py#L87-L110). In VS Code, open [vscode.ipynb](vscode.ipynb), select your Python kernel and choose **Run All**. It checks the 4,338-customer total and plots the saved group sizes and median spending, without fitting K-means again. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/02-code.png)
 

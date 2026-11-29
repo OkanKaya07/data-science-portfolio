@@ -8,7 +8,7 @@ I used Python and SQLite to turn the UCI sensor CSV into a daily report. The fil
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+Open [air_quality.py](air_quality.py) for the parsing, missing-value handling and SQLite load. In [vscode.ipynb](vscode.ipynb), **Run All** plots daily CO alongside valid-hour coverage and checks the saved report. Days without enough valid readings remain gaps; redrawing the chart does not rerun ingestion. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/05-code.png)
 

@@ -10,7 +10,7 @@ I compared a class-prior baseline, scaled logistic regression and a random fores
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+Start with [analyze.py](analyze.py) to inspect development-only model and threshold selection. In VS Code, **Run All** in [vscode.ipynb](vscode.ipynb) checks the 143 held-out predictions, reconciles confusion counts and redraws the ROC curve. It does not choose a new threshold or refit the model. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/08-code.png)
 

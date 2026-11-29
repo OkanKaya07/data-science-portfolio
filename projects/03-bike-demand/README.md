@@ -10,7 +10,7 @@ Gradient boosting had a holdout mean absolute error of **724.8 rentals per day**
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+Inspect the chronological split and model comparison in [run.py](../../run.py#L113-L154). Open [vscode.ipynb](vscode.ipynb) in VS Code and choose **Run All** to redraw the holdout predictions and verify their MAE against the selected model report. The notebook leaves model selection and the holdout unchanged. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/03-code.png)
 

@@ -8,7 +8,7 @@ I compared three Pasilla knockdown libraries with four controls to see how treat
 
 ## Code and chart in VS Code
 
-Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+The normalization and PCA calculation are in [analyze.py](analyze.py). Open [vscode.ipynb](vscode.ipynb) in VS Code and choose **Run All** to validate and plot the seven saved sample coordinates. Colors show condition and marker shapes show read layout; the figure remains exploratory. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
 ![Original project source in VS Code](../../docs/vscode/07-code.png)
 

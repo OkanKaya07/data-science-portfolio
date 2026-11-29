@@ -2,7 +2,7 @@
 
 Install the Microsoft Python and Jupyter extensions, install `requirements-notebooks.txt` in your Python environment, then open this repository folder in VS Code. Open a project notebook, select your Python kernel and choose **Run All**. Charts render directly below the code.
 
-These notebooks redraw and validate the committed analysis reports. They do not rerun model selection or retrain the models. The original scripts and full-analysis instructions remain on each project page. The R notebook executes real base R through `Rscript`; install R first and put it on PATH (standard Windows installations are also detected). The Excel workbook retains its formulas, filters and native charts; its notebook independently reconciles source data and renders Python comparisons. Python does not recalculate Excel formulas.
+These notebooks redraw and validate the committed analysis reports. They do not rerun model selection or retrain the models. The original scripts and full-analysis instructions remain on each project page. R and Excel are excluded from the VS Code notebooks: use the R project in its R environment and the workbook in Microsoft Excel. Their original code, workbook and application screenshots are preserved on their project pages.
 
 Saved notebook outputs make the results inspectable on GitHub too. Screenshots below were captured from the actual VS Code application; they are not mockups.
 
@@ -32,11 +32,7 @@ Saved notebook outputs make the results inspectable on GitHub too. Screenshots b
 
 ## 04 Excel Bike Operations
 
-[Project](../../projects/04-excel-bike-operations/README.md) · [Notebook](../../projects/04-excel-bike-operations/vscode.ipynb)
-
-[Original source screenshot](04-code.png)
-
-![VS Code notebook and output](04-notebook.png)
+Open the [original Excel project](../../projects/04-excel-bike-operations/README.md) in Microsoft Excel. Its workbook, native charts and Excel screenshots remain there.
 
 ## 05 Python Air Quality
 
@@ -48,13 +44,7 @@ Saved notebook outputs make the results inspectable on GitHub too. Screenshots b
 
 ## 06 R Bioinformatics
 
-[Project](../../projects/06-r-bioinformatics/README.md) · [Notebook](../../projects/06-r-bioinformatics/vscode.ipynb)
-
-[Original source screenshot](06-code.png)
-
-![VS Code notebook and output](06-notebook.png)
-
-![Volcano plot produced by R in the VS Code notebook](06-volcano.png)
+Use the [original R project](../../projects/06-r-bioinformatics/README.md) in its R environment. Its PCA, volcano plot and R screenshots remain there.
 
 ## 07 Pasilla Rnaseq
 

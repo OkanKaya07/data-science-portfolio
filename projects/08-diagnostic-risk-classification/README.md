@@ -8,6 +8,14 @@ I compared a class-prior baseline, scaled logistic regression and a random fores
 
 > This is an educational analysis of a small historical dataset. It is not a clinical tool and must not be used for diagnosis, screening or treatment decisions.
 
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/08-code.png)
+
+![Diagnostic risk classification code and chart in VS Code](../../docs/vscode/08-notebook.png)
+
 ## How I kept the holdout separate
 
 The Breast Cancer Wisconsin (Diagnostic) data come from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic), loaded through `sklearn.datasets.load_breast_cancer`. There are **569 observations**, **30 numeric measurements**, **212 malignant** and **357 benign** cases. I recoded the scikit-learn target so `1` means malignant instead of `0`. No patient identifiers are present or added.
@@ -43,8 +51,6 @@ This small historical dataset may not represent current patients, devices, popul
 
 Model and threshold selection use the same development set. The holdout provides a separate evaluation, but not external validation. These high scores apply to this dataset and split, not clinical performance. A real review system would need externally validated thresholds based on error costs, plus calibration and subgroup monitoring.
 
-## Files and Visual Studio screenshots
-
 | File | Contents |
 |---|---|
 | [model_metrics.csv](reports/model_metrics.csv) | Cross-validation results for all candidates and the selected model's single holdout evaluation |
@@ -53,23 +59,13 @@ Model and threshold selection use the same development set. The holdout provides
 
 The screenshots show the [pipeline code](analyze.py), saved comparison and debugger metrics.
 
-![Diagnostic classification analysis script open in Visual Studio](../../docs/visual-studio/08-code.jpg)
-
-![Model comparison and holdout scores open in Visual Studio](../../docs/visual-studio/08-output.jpg)
-
-![Diagnostic classification metrics printed in the Visual Studio Output window](../../docs/visual-studio/08-debug-output.jpg)
-
 ## Holdout chart
 
 The chart below uses the saved holdout labels, probabilities and flags. It makes the ranking and classification errors visible while keeping model and threshold selection separate from this display. These remain results from one historical split, not clinical validation.
 
-![Diagnostic classifier holdout evaluation chart in Visual Studio](../../docs/visual-studio/08-chart.jpg)
-
 From the repository root, run `python plot_results.py --project 08 --show`. The [plotting script](../../plot_results.py) reads [holdout_predictions.csv](reports/holdout_predictions.csv); it does not refit a classifier or tune a threshold on the holdout.
 
 ## Run it
-
-Tested with Python 3.12.14, NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1.8.0. From the repository root or its Visual Studio terminal:
 
 ```sh
 cd projects/08-diagnostic-risk-classification

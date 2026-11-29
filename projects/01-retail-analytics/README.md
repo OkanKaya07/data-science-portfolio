@@ -6,6 +6,14 @@
 
 November 2011 had £1.50m in positive sales across 2,769 invoices. I used monthly sales, distinct order counts and average order value to check whether changes came from more orders or higher spending per order. December contains only nine days, so its smaller total cannot establish a fall in demand.
 
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/01-code.png)
+
+![Retail analytics code and chart in VS Code](../../docs/vscode/01-notebook.png)
+
 ## What counts as a sale
 
 The UCI Online Retail workbook contains 541,909 invoice lines. I used pandas to audit missing customer IDs, exact duplicates, nonpositive prices and negative quantities before calculating line values. The audit found **5,268 exact duplicates** and **135,080 rows without customer IDs**. These conditions can overlap, so the counts are not separate exclusions to add together.
@@ -26,7 +34,6 @@ I used SQLite to calculate monthly sales, distinct invoices, average order value
 
 ## Run the analysis and SQL query
 
-1. Follow the [Python setup](../../README.md#run-locally), then run `python run.py` from the repository root in the Visual Studio terminal. This creates `data/retail.sqlite` and loads the cleaned lines into the `sales` table.
 2. In DB Browser for SQLite, open `data/retail.sqlite`, select **Execute SQL**, open [retail.sql](../../sql/retail.sql), and run it. The grid has 13 monthly rows. The same output is saved in [monthly_sales.csv](../../reports/monthly_sales.csv).
 
 ```sql
@@ -44,15 +51,7 @@ SELECT month, revenue_gbp, orders,
 FROM monthly ORDER BY month;
 ```
 
-![The retail SQL query and all 13 result rows in DB Browser for SQLite](sqlite-query.jpg)
-
-The Visual Studio Python debugger output shows the audit, including the 541,909 input rows and 524,878 positive-sales rows.
-
-![Retail sales audit printed in the Visual Studio Output window](../../docs/visual-studio/01-03-debug-output.jpg)
-
 I used Matplotlib to plot the monthly totals. The short final month is visible in the chart.
-
-[![Monthly sales chart from the saved report in Visual Studio](../../docs/visual-studio/01-chart.jpg)](../../reports/retail_monthly.png)
 
 ![Monthly sales chart](../../reports/retail_monthly.png)
 

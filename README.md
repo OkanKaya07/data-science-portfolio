@@ -37,7 +37,9 @@ My current courses cover deep learning, optimization, simulation techniques and 
 
 ## Run locally
 
-[Visual Studio walkthrough](docs/visual-studio/README.md)
+Each project also has a `vscode.ipynb` notebook with inline charts and saved outputs. Open it in VS Code and choose **Run All**. Install `requirements-notebooks.txt` for this option. [Notebook setup and screenshots](docs/vscode/README.md).
+
+[VS Code notebooks, code and charts](docs/vscode/README.md)
 
 Python 3.12 recommended. From the repository root:
 

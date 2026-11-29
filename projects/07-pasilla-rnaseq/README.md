@@ -6,6 +6,14 @@
 
 I compared three Pasilla knockdown libraries with four controls to see how treatment and sequencing layout relate to sample differences. In the PCA, PC1 (52.6%) separates the treatment groups and PC2 (32.1%) separates single-read and paired-end libraries. With only seven libraries, I kept both annotations visible and included layout in the gene comparison.
 
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/07-code.png)
+
+![Pasilla rnaseq code and chart in VS Code](../../docs/vscode/07-notebook.png)
+
 ## From counts to sample differences
 
 The [Bioconductor pasilla counts and annotations](https://github.com/bioc/pasilla/tree/3c91e8df8add3549129e46b7a7a078fda4e2755a/inst/extdata) come from the Brooks et al. experiment. These are Drosophila gene counts that have already been aligned and summarized. Both the four untreated libraries and the three knockdown libraries include both read layouts.
@@ -46,17 +54,7 @@ For differential-expression inference, I would use a count model with dispersion
 
 [Sample scores and library totals](reports/samples.csv) · [Top 20 descriptive contrasts](reports/largest_contrasts.csv) · [Analysis code](analyze.py)
 
-## Visual Studio run
-
 The screenshots show the normalization and PCA code, [samples.csv](reports/samples.csv), and the library totals and PCA coordinates printed for all seven samples.
-
-![Pasilla count normalization and PCA code open in Visual Studio](../../docs/visual-studio/07-code.jpg)
-
-![Pasilla sample library totals and PCA scores open in Visual Studio](../../docs/visual-studio/07-output.jpg)
-
-![Pasilla sample PCA scores printed in the Visual Studio Output window](../../docs/visual-studio/07-debug-output.jpg)
-
-[![Pasilla PCA redrawn from the saved sample table in Visual Studio](../../docs/visual-studio/07-chart.jpg)](reports/pca.svg)
 
 Run `python plot_results.py --project 07 --show` from the repository root to open this view. The [chart code](../../plot_results.py) retains both condition and sequencing layout, so the seven libraries can be compared without hiding either annotation. It reads the saved scores rather than recomputing PCA or testing differential expression.
 

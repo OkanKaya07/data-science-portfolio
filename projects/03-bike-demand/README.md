@@ -8,6 +8,14 @@ Gradient boosting had a holdout mean absolute error of **724.8 rentals per day**
 
 **Scope:** The inputs include observed same-day weather. This is a conditional demand estimate. A day-ahead forecast would need weather forecasts available at prediction time and a new backtest.
 
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/03-code.png)
+
+![Bike demand code and chart in VS Code](../../docs/vscode/03-notebook.png)
+
 ## Keeping later dates separate
 
 I sorted the two years of data by date with pandas. The first **584 days (80%)** are development data; the final **147 days (20%)** are the chronological holdout. It starts on **7 August 2012**, so it covers only part of the seasonal cycle.
@@ -22,8 +30,6 @@ I used four expanding-window `TimeSeriesSplit` folds on the development data to 
 cv = pd.DataFrame(folds)
 ```
 
-![Chronological validation and model evaluation open in Visual Studio](../../docs/visual-studio/02-model-validation.jpg)
-
 Inputs include a calendar trend, annual sine and cosine features encoded with NumPy, holidays, working-day status, temperature, humidity and wind. I excluded row identifiers and raw dates. I also excluded `casual` and `registered`: their sum equals the target, `cnt`, so including them would reveal the answer.
 
 The Ridge preprocessing stays inside a scikit-learn pipeline:
@@ -36,17 +42,9 @@ Fitting this pipeline within each fold keeps the scaling parameters tied to that
 
 ## Run the analysis and read the results
 
-Follow the [Python setup](../../README.md#run-locally), open the repository folder in Visual Studio, and run `python run.py` from the repository root in the Visual Studio terminal. Open [bike_metrics.csv](../../reports/bike_metrics.csv) for the saved metrics.
-
-![Bike rental model metrics open in Visual Studio](../../docs/visual-studio/03-output.jpg)
-
 The shared script prints the holdout results in the Python debugger output. Gradient boosting's rounded MAE is about 725 rentals per day.
 
-![Holdout model results printed in the Visual Studio Output window](../../docs/visual-studio/01-03-debug-output.jpg)
-
 I used Matplotlib to compare observed rentals with predictions on the final holdout. Large gaps between the lines are individual misses.
-
-[![Observed and estimated daily rentals in Visual Studio](../../docs/visual-studio/03-chart.jpg)](../../reports/bike_holdout.png)
 
 ![Observed and estimated rentals on the chronological holdout](../../reports/bike_holdout.png)
 

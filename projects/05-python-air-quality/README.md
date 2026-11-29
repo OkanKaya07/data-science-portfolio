@@ -6,6 +6,14 @@ I used Python and SQLite to turn the UCI sensor CSV into a daily report. The fil
 
 **Tools:** Python standard library · SQLite · unittest; Matplotlib for the saved-report chart
 
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/05-code.png)
+
+![Python air quality code and chart in VS Code](../../docs/vscode/05-notebook.png)
+
 ## Run the pipeline
 
 From the repository root, with Python 3.12:
@@ -78,23 +86,11 @@ AVG(temperature_c) observed_temperature_mean_c
 FROM observations GROUP BY 1 ORDER BY 1''',(min_hours,))
 ```
 
-![Air quality pipeline source open in Visual Studio](../../docs/visual-studio/05-code.jpg)
-
 On **10 March**, six valid readings averaged **1.97 mg/m³**, leaving the qualified field blank. On **11 March**, 23 valid hours produced a qualified average of **2.24 mg/m³**. Low coverage is blank, not zero, and the separate observed mean keeps the available measurements visible. The 18-hour rule is an analytical choice, not a regulatory air-quality standard.
-
-Open [daily_summary.csv](reports/daily_summary.csv) in Visual Studio to inspect the means and coverage counts.
-
-![Daily CO averages and coverage counts open in Visual Studio](../../docs/visual-studio/05-output.jpg)
-
-The Visual Studio debugger run loaded the same **9,357 observations**:
-
-![Air quality record count printed in the Visual Studio Output window](../../docs/visual-studio/05-debug-output.jpg)
 
 ## Plotting daily CO and coverage
 
 The chart below reads the saved daily report. Gaps in the coverage-qualified mean remain gaps rather than becoming zero measurements. Valid-hour counts show why some days do not receive a qualified mean.
-
-![Daily CO measurements and valid-hour coverage chart in Visual Studio](../../docs/visual-studio/05-chart.jpg)
 
 From the repository root, run `python plot_results.py --project 05 --show`. The [plotting code](../../plot_results.py) uses the existing CSV; it does not alter the pipeline's 18-hour coverage rule or impute readings.
 

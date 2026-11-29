@@ -8,6 +8,14 @@ How many observed subscriptions fall into the highest-scored **15%** of a later 
 
 > This is an educational analysis of historical, anonymized records. It is not a production targeting system, a causal estimate or a recommendation to contact anyone.
 
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/09-code.png)
+
+![Bank campaign propensity code and chart in VS Code](../../docs/vscode/09-notebook.png)
+
 ## What went into the model
 
 I used **bank-additional-full**, with **41,188 contacts** and **4,640 subscriptions (11.3%)**, from the [UCI Bank Marketing dataset](https://archive.ics.uci.edu/dataset/222/bankmarketing). The target is term-deposit subscription (`yes`/`no`). The script downloads the official UCI archive and verifies SHA-256 `e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4`. Raw data are cached locally and are not committed.
@@ -78,14 +86,6 @@ Recreate the chart from the saved summary using [plot_results.py](plot_results.p
 python -m pip install matplotlib
 python plot_results.py
 ```
-
-The Visual Studio screenshots show [analyze.py](analyze.py), debugger output and the chart. This Windows run used Python 3.12.8 with pinned analysis dependencies: four tests passed, and the selected model and holdout metrics matched the [run summary](reports/run_summary.json).
-
-![Bank campaign analysis source open in Visual Studio](../../docs/visual-studio/09-code.jpg)
-
-![Bank campaign tests and holdout results in the Visual Studio Output window](../../docs/visual-studio/09-debug-output.jpg)
-
-![Observed holdout subscription rate comparison in Visual Studio](../../docs/visual-studio/09-chart.jpg)
 
 The shared [portfolio chart script](../../plot_results.py) also opens this comparison from the saved evaluation: run `python plot_results.py --project 09 --show` from the repository root. The bars describe observed subscription rates, not the causal effect of contacting people.
 

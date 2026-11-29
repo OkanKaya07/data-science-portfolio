@@ -4,12 +4,16 @@
 
 With **2012 / Working day** selected, this dashboard shows **1,436,146 rentals over 250 days**. I added year and day-type filters to my monthly bike rental report so readers can compare seasonal demand, user types and weather. I kept the original monthly report in a separate sheet.
 
-![Dashboard and its three native charts open in Microsoft Excel](excel-charts.jpg)
-
-The formula bar shows how the selected total is calculated.
-
 **Tools:** Excel · SUMIFS · COUNTIFS · IF · EDATE · Data Validation · native Excel charts  
 **Data:** 731 daily Capital Bikeshare observations from Washington, D.C., January 2011–December 2012.
+
+## Code and chart in VS Code
+
+Open [vscode.ipynb](vscode.ipynb), select a Python kernel and choose **Run All**. The notebook includes saved outputs and explains which results it checks. See the [VS Code setup](../../docs/vscode/README.md) for dependencies and the distinction between redrawing reports and rerunning the full analysis.
+
+![Original project source in VS Code](../../docs/vscode/04-code.png)
+
+![Excel bike operations code and chart in VS Code](../../docs/vscode/04-notebook.png)
 
 ## Open and explore
 
@@ -45,8 +49,6 @@ The weather groups contain **463**, **247** and **21 days**, respectively. The l
 
 I kept one row per day: date, year, month, casual and registered counts, the original total, normalized temperature, working-day and holiday flags, and weather code. A working day is neither a weekend nor a holiday. Weather labels shorten the UCI descriptions; category 4 has no observations in this daily dataset.
 
-![Daily source table with dates, rental counts and original indicators](daily-source.png)
-
 The dropdowns use **Data Validation**. These formulas on the calculation sheet turn the selections into criteria:
 
 ```excel
@@ -73,11 +75,7 @@ The guard prevents division errors. A zero day count means no observations, not 
 
 The monthly chart shows **rentals per day**, the user chart shows **trip totals**, and the weather chart shows **rentals per day within each category**. These are native, editable Excel charts linked to cells. The dashboard uses formulas, not PivotTables, Power Query or DAX.
 
-![Calculation sheet showing monthly aggregates, weather sample sizes and rental totals by user type](dashboard-data.png)
-
 The original report uses inclusive month starts and exclusive next-month boundaries with **EDATE**, keeping all 24 months in chronological order. It compares casual plus registered counts with the original source total. The difference is **0**; editing a component without updating the source total exposes the discrepancy.
-
-![Monthly report with totals, registered share, average daily rentals and a chronological chart](monthly-operations.png)
 
 ## Checks and limits
 
@@ -99,13 +97,7 @@ node projects/04-excel-bike-operations/build_workbook.mjs
 
 The JavaScript builder uses `@oai/artifact-tool` in the Codex runtime for formulas, formatting and charts. This is not a public npm dependency assumed by the repository; the delivered workbook works without that runtime. The script also accepts an input JSON path and an output directory as positional arguments.
 
-Open [build_workbook.mjs](build_workbook.mjs) in Visual Studio to inspect the workbook construction and formulas.
-
-![Workbook builder and monthly formulas open in Visual Studio](../../docs/visual-studio/04-code.jpg)
-
 Open [verification.json](verification.json) to inspect the checks, or [bike_operations.xlsx](bike_operations.xlsx) in Excel to use the dashboard.
-
-![Workbook validation results open in Visual Studio](../../docs/visual-studio/04-output.jpg)
 
 ## Source and inspiration
 

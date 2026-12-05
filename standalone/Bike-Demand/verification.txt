@@ -1,0 +1,12 @@
+Python: <conda-env>/Bike-Demand/python.exe
+numpy 2.2.6
+pandas 2.2.3
+scipy 1.15.3
+matplotlib 3.10.3
+scikit-learn 1.7.2
+openpyxl 3.1.5
+PASS: scientific imports and project inputs
+
+Validated results: {'holdout_days': 147, 'mae_rentals': 724.7835676031126}
+Chart: C:\Users\okan7\OneDrive\Masa�st�\Bike-Demand\results\03-bike-holdout.png
+

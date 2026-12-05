@@ -10,3 +10,5 @@ data/cache/
 *.duckdb
 *.duckdb.wal
 *.pkl
+.ruff_cache/
+data/local/

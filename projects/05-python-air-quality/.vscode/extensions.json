@@ -1,6 +1,12 @@
 {
   "recommendations": [
     "ms-python.python",
-    "ms-python.debugpy"
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "mechatroner.rainbow-csv",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-sqlite"
   ]
 }

@@ -21,6 +21,7 @@ OUT = ROOT / "docs/visual-studio/charts"
 
 BLUE, TEAL, ORANGE = "#245D89", "#147D74", "#C46236"
 
+
 def read_table(path: str, columns: list[str]) -> pd.DataFrame:
     """Read a saved report and reject empty tables or missing required columns."""
     frame = pd.read_csv(ROOT / path)
@@ -29,16 +30,19 @@ def read_table(path: str, columns: list[str]) -> pd.DataFrame:
         raise ValueError(f"Empty table or missing columns in {path}: {sorted(missing)}")
     return frame
 
+
 def finite(frame: pd.DataFrame, columns: list[str]) -> None:
     """Reject nonfinite numeric report values before drawing a chart."""
     if not np.isfinite(frame[columns].to_numpy(dtype=float)).all():
         raise ValueError(f"Nonfinite values in {columns}")
+
 
 def decorate(fig, title: str, note: str) -> None:
     """Apply a consistent title, methodological note and margins to a figure."""
     fig.suptitle(title, fontsize=15, fontweight="bold", y=0.97)
     fig.text(0.5, 0.025, note, ha="center", va="bottom", fontsize=9, color="#46535D")
     fig.subplots_adjust(left=0.10, right=0.96, bottom=0.17, top=0.86)
+
 
 def retail():
     """Validate the saved project results and return (figure, filename, check_summary)."""
@@ -57,6 +61,10 @@ def retail():
     ax.tick_params(axis="x", rotation=45)
     ax.grid(axis="y", alpha=0.2)
     ax.set_axisbelow(True)
-    decorate(fig, "01 | Retail: monthly positive sales", "Returns excluded from positive sales; December 2011 is a partial month.")
+    decorate(
+        fig,
+        "01 | Retail: monthly positive sales",
+        "Returns excluded from positive sales; December 2011 is a partial month.",
+    )
     fig.subplots_adjust(bottom=0.28)
     return fig, "01-retail-monthly.png", {"months": len(data), "last_month": data.month.iloc[-1]}

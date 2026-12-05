@@ -4,7 +4,13 @@ import unittest
 
 import numpy as np
 
-from analyze import CAPACITY_FRACTION, load_data, prepare_features, top_capacity_mask, targeting_metrics
+from analyze import (
+    CAPACITY_FRACTION,
+    load_data,
+    prepare_features,
+    top_capacity_mask,
+    targeting_metrics,
+)
 
 
 class BankCampaignTests(unittest.TestCase):

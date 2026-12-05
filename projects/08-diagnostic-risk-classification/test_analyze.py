@@ -27,7 +27,9 @@ class DiagnosticWorkflowTests(unittest.TestCase):
     def test_all_estimators_are_pipelines(self):
         """Check that all estimators are pipelines."""
         models = make_models()
-        self.assertEqual(set(models), {"dummy_prior", "scaled_logistic_regression", "random_forest"})
+        self.assertEqual(
+            set(models), {"dummy_prior", "scaled_logistic_regression", "random_forest"}
+        )
         self.assertTrue(all("impute" in model.named_steps for model in models.values()))
 
 

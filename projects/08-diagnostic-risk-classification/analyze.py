@@ -29,7 +29,12 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_validate, train_test_split
+from sklearn.model_selection import (
+    StratifiedKFold,
+    cross_val_predict,
+    cross_validate,
+    train_test_split,
+)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -104,12 +109,16 @@ def make_models() -> dict[str, Pipeline]:
 def select_f2_threshold(y_true: pd.Series, probabilities: np.ndarray) -> tuple[float, float]:
     """Choose a triage threshold on development-only out-of-fold probabilities."""
     candidates = np.unique(np.r_[0.0, probabilities, 1.0])
-    scores = [fbeta_score(y_true, probabilities >= value, beta=2, zero_division=0) for value in candidates]
+    scores = [
+        fbeta_score(y_true, probabilities >= value, beta=2, zero_division=0) for value in candidates
+    ]
     best_position = int(np.argmax(scores))
     return float(candidates[best_position]), float(scores[best_position])
 
 
-def holdout_metrics(y_true: pd.Series, probabilities: np.ndarray, threshold: float) -> dict[str, float | int]:
+def holdout_metrics(
+    y_true: pd.Series, probabilities: np.ndarray, threshold: float
+) -> dict[str, float | int]:
     """Return ranking, calibration and triage metrics for the untouched holdout."""
     predicted = (probabilities >= threshold).astype(int)
     tn, fp, fn, tp = confusion_matrix(y_true, predicted, labels=[0, 1]).ravel()
@@ -143,11 +152,17 @@ def run() -> pd.DataFrame:
         raise AssertionError("Development and holdout rows overlap.")
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
-    scoring = {"roc_auc": "roc_auc", "average_precision": "average_precision", "balanced_accuracy": "balanced_accuracy"}
+    scoring = {
+        "roc_auc": "roc_auc",
+        "average_precision": "average_precision",
+        "balanced_accuracy": "balanced_accuracy",
+    }
     rows: list[dict[str, float | str]] = []
     models = make_models()
     for name, estimator in models.items():
-        result = cross_validate(estimator, x_development, y_development, cv=cv, scoring=scoring, n_jobs=-1)
+        result = cross_validate(
+            estimator, x_development, y_development, cv=cv, scoring=scoring, n_jobs=-1
+        )
         rows.append(
             {
                 "model": name,
@@ -158,7 +173,11 @@ def run() -> pd.DataFrame:
             }
         )
 
-    metrics = pd.DataFrame(rows).sort_values("cv_roc_auc_mean", ascending=False, kind="stable").reset_index(drop=True)
+    metrics = (
+        pd.DataFrame(rows)
+        .sort_values("cv_roc_auc_mean", ascending=False, kind="stable")
+        .reset_index(drop=True)
+    )
     selected_name = str(metrics.loc[0, "model"])
     selected = clone(models[selected_name])
     oof_probabilities = cross_val_predict(
@@ -174,7 +193,12 @@ def run() -> pd.DataFrame:
     holdout_probabilities = selected.predict_proba(x_holdout)[:, 1]
     evaluated = holdout_metrics(y_holdout, holdout_probabilities, threshold)
 
-    for column, value in {"selected": "no", "threshold_from_oof_f2": np.nan, "development_oof_f2": np.nan, **{key: np.nan for key in evaluated}}.items():
+    for column, value in {
+        "selected": "no",
+        "threshold_from_oof_f2": np.nan,
+        "development_oof_f2": np.nan,
+        **{key: np.nan for key in evaluated},
+    }.items():
         metrics[column] = value
     selected_row = metrics.index[metrics["model"] == selected_name][0]
     metrics.loc[selected_row, "selected"] = "yes"
@@ -215,7 +239,9 @@ def run() -> pd.DataFrame:
         "scikit_learn": sklearn.__version__,
         **evaluated,
     }
-    (REPORTS_DIR / "run_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (REPORTS_DIR / "run_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
     return metrics
 
 

@@ -85,9 +85,7 @@ After removing exact duplicates, I kept positive quantities and prices on non-ca
 
 ```python
 sales = frame[
-    (frame.Quantity > 0)
-    & (frame.UnitPrice > 0)
-    & ~frame.InvoiceNo.str.upper().str.startswith('C')
+    (frame.Quantity > 0) & (frame.UnitPrice > 0) & ~frame.InvoiceNo.str.upper().str.startswith("C")
 ].copy()
 ```
 
@@ -131,3 +129,24 @@ The [chart script](../../plot_results.py) redraws the saved monthly table withou
 These are positive sales, not profit or accounting net revenue. Costs, taxes, matched returns and adjustments are unavailable, so the totals are not enough to recommend budget changes. The first and last months also have incomplete customer observation windows.
 
 I would add a coverage column to the monthly report and inspect non-product stock codes next. Matching returns to original invoices would be needed before describing the result as net sales.
+
+## My VS Code workflow
+
+Open this project folder, select its named Conda interpreter, then activate the same environment in a new terminal. After pulling tooling changes, update the existing environment with `conda env update -f environment.yml --prune`.
+
+- **Python + Pylance:** completions, function docstrings and basic type diagnostics.
+- **Jupyter:** choose this environment as the kernel when using notebooks. Notebook dependencies remain separate from the Python script workflow.
+- **Ruff:** format Python on save and check serious code errors. This starting rule set is deliberately narrow; it is not a full code-quality or data-quality audit.
+- **SQLTools:** local SQL connections and result grids. SQLTools is configured to use Node.js from PATH (Node.js is installed on this computer; another computer needs a supported Node.js installation).
+- **Rainbow CSV:** inspect CSV columns and saved reports.
+- **Terminal → Run Task:** run the project, show its chart, check code, check formatting or format Python files. Tasks explicitly use this project's Conda environment.
+
+From an activated terminal:
+
+```bat
+python -m ruff check .
+python -m ruff format --check .
+python run.py --show
+```
+
+`Format Python code` changes formatting; the check tasks only report results. Where tests already exist, use **Run existing tests** or the Testing sidebar. A successful code check does not replace checking the dataset or evaluating a model.

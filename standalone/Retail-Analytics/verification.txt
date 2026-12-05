@@ -1,0 +1,12 @@
+Python: <conda-env>/Retail-Analytics/python.exe
+numpy 2.2.6
+pandas 2.2.3
+scipy 1.15.3
+matplotlib 3.10.3
+scikit-learn 1.7.2
+openpyxl 3.1.5
+PASS: scientific imports and project inputs
+
+Validated results: {'months': 13, 'last_month': '2011-12'}
+Chart: C:\Users\okan7\OneDrive\Masa�st�\Retail-Analytics\results\01-retail-monthly.png
+

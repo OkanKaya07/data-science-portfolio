@@ -75,3 +75,7 @@ python analyze.py
 ```
 
 The script writes all reported outputs. Floating-point values may differ slightly on another platform or library release.
+
+## Standalone Conda project
+
+The [self-contained Diagnostic-Risk-Classification folder](../../standalone/Diagnostic-Risk-Classification/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

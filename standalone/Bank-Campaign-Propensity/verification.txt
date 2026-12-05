@@ -1,0 +1,26 @@
+Python: <conda-env>/Bank-Campaign-Propensity/python.exe
+numpy 2.2.6
+pandas 2.2.3
+scipy 1.15.3
+matplotlib 3.10.3
+scikit-learn 1.7.2
+openpyxl 3.1.5
+PASS: scientific imports and project inputs
+
+Validated results: {'holdout_rows': 8238, 'selected_rows': 1236, 'rates': [0.3083272638990046, 0.5954692556634305]}
+Chart: C:\Users\okan7\OneDrive\Masa�st�\Bank-Campaign-Propensity\results\09-bank-holdout.png
+
+
+test_capacity_policy_selects_exactly_the_requested_count (test_analyze.BankCampaignTests.test_capacity_policy_selects_exactly_the_requested_count)
+Check that capacity policy selects exactly the requested count. ... ok
+test_default_capacity_is_fifteen_percent (test_analyze.BankCampaignTests.test_default_capacity_is_fifteen_percent)
+Check that default capacity is fifteen percent. ... ok
+test_post_call_duration_is_not_a_feature (test_analyze.BankCampaignTests.test_post_call_duration_is_not_a_feature)
+Check that post call duration is not a feature. ... ok
+test_verified_table_shape_and_target_count (test_analyze.BankCampaignTests.test_verified_table_shape_and_target_count)
+Check that verified table shape and target count. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.122s
+
+OK

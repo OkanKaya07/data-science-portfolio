@@ -1,0 +1,14 @@
+name: Diagnostic-Risk-Classification
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - pandas==2.2.3
+      - scipy==1.15.3
+      - matplotlib==3.10.3
+      - scikit-learn==1.7.2
+      - openpyxl==3.1.5
+      - ipykernel==6.29.5

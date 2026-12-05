@@ -101,3 +101,7 @@ From the repository root, run `python plot_results.py --project 05 --show`. The 
 The source page restricts the data to research and excludes commercial purposes. This is an educational/research project; the repository's MIT code license does not grant data rights. Raw sensor records are not committed.
 
 The pipeline does not estimate health risk, establish regulatory compliance, impute missing readings or calibrate sensors. I would next add a run manifest with the complete command and software version, then monitor changes in missingness. Timezone-aware processing would need reliable collection metadata.
+
+## Standalone Conda project
+
+The [self-contained Air-Quality folder](../../standalone/Air-Quality/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

@@ -68,3 +68,7 @@ The [chart script](../../plot_results.py) redraws the saved monthly table withou
 These are positive sales, not profit or accounting net revenue. Costs, taxes, matched returns and adjustments are unavailable, so the totals are not enough to recommend budget changes. The first and last months also have incomplete customer observation windows.
 
 I would add a coverage column to the monthly report and inspect non-product stock codes next. Matching returns to original invoices would be needed before describing the result as net sales.
+
+## Standalone Conda project
+
+The [self-contained Retail-Analytics folder](../../standalone/Retail-Analytics/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

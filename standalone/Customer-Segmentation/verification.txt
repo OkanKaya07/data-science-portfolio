@@ -1,0 +1,12 @@
+Python: <conda-env>/Customer-Segmentation/python.exe
+numpy 2.2.6
+pandas 2.2.3
+scipy 1.15.3
+matplotlib 3.10.3
+scikit-learn 1.7.2
+openpyxl 3.1.5
+PASS: scientific imports and project inputs
+
+Validated results: {'clusters': 2, 'customers': 4338}
+Chart: C:\Users\okan7\OneDrive\Masa�st�\Customer-Segmentation\results\02-customer-profiles.png
+

@@ -66,3 +66,7 @@ MAE is the average absolute daily rental error. RMSE gives more weight to large 
 This dataset covers only two years in one city. A good result on this particular holdout does not establish the same performance across seasons or cities. I would add rolling seasonal backtests and a lag-based operational baseline before using the model for staffing or inventory decisions.
 
 For day-ahead forecasting, I would replace observed weather with forecasts available at each prediction time and repeat the evaluation.
+
+## Standalone Conda project
+
+The [self-contained Bike-Demand folder](../../standalone/Bike-Demand/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

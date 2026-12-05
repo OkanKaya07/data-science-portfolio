@@ -8,6 +8,8 @@ I graduated first in Mathematics at Yeditepe University and am looking for a wor
 
 ## Start here
 
+For local Python setup, the [standalone projects](standalone/README.md) each have a matching Conda environment, their own files, documented functions and VS Code run instructions. They can be copied into separate Desktop folders without importing another project's code.
+
 Start with my SQL analysis and Python ETL pipeline, then explore the Excel dashboard. Each project links to the data, code and saved results, with an explanation of the choices I made and what the results can tell us.
 
 <table>

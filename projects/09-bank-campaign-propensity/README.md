@@ -90,3 +90,7 @@ python plot_results.py
 The shared [portfolio chart script](../../plot_results.py) also opens this comparison from the saved evaluation: run `python plot_results.py --project 09 --show` from the repository root. The bars describe observed subscription rates, not the causal effect of contacting people.
 
 **Citation:** Moro, S., Rita, P., & Cortez, P. (2014). *Bank Marketing* [Dataset]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5K306](https://doi.org/10.24432/C5K306). Associated study: *A Data-Driven Approach to Predict the Success of Bank Telemarketing*, *Decision Support Systems*, 62, 22–31.
+
+## Standalone Conda project
+
+The [self-contained Bank-Campaign-Propensity folder](../../standalone/Bank-Campaign-Propensity/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

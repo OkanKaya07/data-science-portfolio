@@ -60,3 +60,7 @@ The profile comparison below uses the saved group summaries, so customer counts 
 Historical spending is not lifetime value, and recency alone does not prove churn. The groups depend on a limited historical window, outliers, wholesale customers and the exclusion of returns. I would compare alternative scaling, return-adjusted spending and membership at monthly snapshots before deployment.
 
 Possible tests include retention messages for high-value customers, onboarding for recent low-frequency buyers and win-back messages for inactive customers, after inspecting the profiles. A randomized holdout would be needed to measure whether those actions create additional purchases.
+
+## Standalone Conda project
+
+The [self-contained Customer-Segmentation folder](../../standalone/Customer-Segmentation/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

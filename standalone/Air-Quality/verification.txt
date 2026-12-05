@@ -1,0 +1,28 @@
+Python: <conda-env>/Air-Quality/python.exe
+numpy 2.2.6
+pandas 2.2.3
+scipy 1.15.3
+matplotlib 3.10.3
+scikit-learn 1.7.2
+openpyxl 3.1.5
+PASS: scientific imports and project inputs
+
+Validated results: {'days': 391, 'qualified_days': 314}
+Chart: C:\Users\okan7\OneDrive\Masa�st�\Air-Quality\results\05-air-quality.png
+
+
+test_decimal_and_missing_sentinel (test_air_quality.PipelineTests.test_decimal_and_missing_sentinel)
+Check that decimal and missing sentinel. ... ok
+test_duplicate_timestamp_fails (test_air_quality.PipelineTests.test_duplicate_timestamp_fails)
+Check that duplicate timestamp fails. ... ok
+test_invalid_schema_and_dates_fail (test_air_quality.PipelineTests.test_invalid_schema_and_dates_fail)
+Check that invalid schema and dates fail. ... ok
+test_nonfinite_values_fail (test_air_quality.PipelineTests.test_nonfinite_values_fail)
+Check that nonfinite values fail. ... ok
+test_rerun_does_not_duplicate (test_air_quality.PipelineTests.test_rerun_does_not_duplicate)
+Check that rerun does not duplicate. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+OK

@@ -100,7 +100,7 @@ The CSV uses semicolon separators, decimal commas and **−200** for missing val
 The numeric parser converts decimal commas before checking the missing-value marker:
 
 ```python
-parsed = float(value.replace(',', '.'))
+parsed = float(value.replace(",", "."))
 if parsed == -200:
     return None
 ```
@@ -124,6 +124,7 @@ From the repository root, run this in Python to repeat the small synthetic row f
 
 ```python
 import sys
+
 sys.path.insert(0, "projects/05-python-air-quality")
 from test_air_quality import aq, HEADER, ROW
 
@@ -164,3 +165,24 @@ From the repository root, run `python plot_results.py --project 05 --show`. The 
 The source page restricts the data to research and excludes commercial purposes. This is an educational/research project; the repository's MIT code license does not grant data rights. Raw sensor records are not committed.
 
 The pipeline does not estimate health risk, establish regulatory compliance, impute missing readings or calibrate sensors. I would next add a run manifest with the complete command and software version, then monitor changes in missingness. Timezone-aware processing would need reliable collection metadata.
+
+## My VS Code workflow
+
+Open this project folder, select its named Conda interpreter, then activate the same environment in a new terminal. After pulling tooling changes, update the existing environment with `conda env update -f environment.yml --prune`.
+
+- **Python + Pylance:** completions, function docstrings and basic type diagnostics.
+- **Jupyter:** choose this environment as the kernel when using notebooks. Notebook dependencies remain separate from the Python script workflow.
+- **Ruff:** format Python on save and check serious code errors. This starting rule set is deliberately narrow; it is not a full code-quality or data-quality audit.
+- **SQLTools:** local SQL connections and result grids. SQLTools is configured to use Node.js from PATH (Node.js is installed on this computer; another computer needs a supported Node.js installation).
+- **Rainbow CSV:** inspect CSV columns and saved reports.
+- **Terminal → Run Task:** run the project, show its chart, check code, check formatting or format Python files. Tasks explicitly use this project's Conda environment.
+
+From an activated terminal:
+
+```bat
+python -m ruff check .
+python -m ruff format --check .
+python run.py --show
+```
+
+`Format Python code` changes formatting; the check tasks only report results. Where tests already exist, use **Run existing tests** or the Testing sidebar. A successful code check does not replace checking the dataset or evaluating a model.

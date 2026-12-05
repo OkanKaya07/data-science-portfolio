@@ -129,3 +129,24 @@ MAE is the average absolute daily rental error. RMSE gives more weight to large 
 This dataset covers only two years in one city. A good result on this particular holdout does not establish the same performance across seasons or cities. I would add rolling seasonal backtests and a lag-based operational baseline before using the model for staffing or inventory decisions.
 
 For day-ahead forecasting, I would replace observed weather with forecasts available at each prediction time and repeat the evaluation.
+
+## My VS Code workflow
+
+Open this project folder, select its named Conda interpreter, then activate the same environment in a new terminal. After pulling tooling changes, update the existing environment with `conda env update -f environment.yml --prune`.
+
+- **Python + Pylance:** completions, function docstrings and basic type diagnostics.
+- **Jupyter:** choose this environment as the kernel when using notebooks. Notebook dependencies remain separate from the Python script workflow.
+- **Ruff:** format Python on save and check serious code errors. This starting rule set is deliberately narrow; it is not a full code-quality or data-quality audit.
+- **SQLTools:** local SQL connections and result grids. SQLTools is configured to use Node.js from PATH (Node.js is installed on this computer; another computer needs a supported Node.js installation).
+- **Rainbow CSV:** inspect CSV columns and saved reports.
+- **Terminal → Run Task:** run the project, show its chart, check code, check formatting or format Python files. Tasks explicitly use this project's Conda environment.
+
+From an activated terminal:
+
+```bat
+python -m ruff check .
+python -m ruff format --check .
+python run.py --show
+```
+
+`Format Python code` changes formatting; the check tasks only report results. Where tests already exist, use **Run existing tests** or the Testing sidebar. A successful code check does not replace checking the dataset or evaluating a model.

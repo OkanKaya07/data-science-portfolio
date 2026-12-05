@@ -1,4 +1,22 @@
 {
   "terminal.integrated.defaultProfile.windows": "Command Prompt",
-  "python.terminal.activateEnvironment": true
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "ruff.importStrategy": "fromEnvironment",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.ruff_cache": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "[sql]": {
+    "editor.defaultFormatter": "mtxr.sqltools",
+    "editor.tabSize": 4
+  },
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": false,
+  "sqltools.useNodeRuntime": true
 }

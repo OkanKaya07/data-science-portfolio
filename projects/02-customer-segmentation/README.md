@@ -92,11 +92,20 @@ Large spending values can dominate raw Euclidean distances. I used NumPy `log1p`
 ```python
 scaled = StandardScaler().fit_transform(np.log1p(rfm[features]))
 candidates = []
-for k in range(2,7):
+for k in range(2, 7):
     model = KMeans(n_clusters=k, n_init=20, random_state=42).fit(scaled)
-    candidates.append({'k': k, 'silhouette': float(silhouette_score(scaled, model.labels_, sample_size=min(2000,len(rfm)), random_state=42))})
+    candidates.append(
+        {
+            "k": k,
+            "silhouette": float(
+                silhouette_score(
+                    scaled, model.labels_, sample_size=min(2000, len(rfm)), random_state=42
+                )
+            ),
+        }
+    )
 scores = pd.DataFrame(candidates)
-k = int(scores.loc[scores.silhouette.idxmax(), 'k'])
+k = int(scores.loc[scores.silhouette.idxmax(), "k"])
 ```
 
 ## Reading the result
@@ -123,3 +132,24 @@ The profile comparison below uses the saved group summaries, so customer counts 
 Historical spending is not lifetime value, and recency alone does not prove churn. The groups depend on a limited historical window, outliers, wholesale customers and the exclusion of returns. I would compare alternative scaling, return-adjusted spending and membership at monthly snapshots before deployment.
 
 Possible tests include retention messages for high-value customers, onboarding for recent low-frequency buyers and win-back messages for inactive customers, after inspecting the profiles. A randomized holdout would be needed to measure whether those actions create additional purchases.
+
+## My VS Code workflow
+
+Open this project folder, select its named Conda interpreter, then activate the same environment in a new terminal. After pulling tooling changes, update the existing environment with `conda env update -f environment.yml --prune`.
+
+- **Python + Pylance:** completions, function docstrings and basic type diagnostics.
+- **Jupyter:** choose this environment as the kernel when using notebooks. Notebook dependencies remain separate from the Python script workflow.
+- **Ruff:** format Python on save and check serious code errors. This starting rule set is deliberately narrow; it is not a full code-quality or data-quality audit.
+- **SQLTools:** local SQL connections and result grids. SQLTools is configured to use Node.js from PATH (Node.js is installed on this computer; another computer needs a supported Node.js installation).
+- **Rainbow CSV:** inspect CSV columns and saved reports.
+- **Terminal → Run Task:** run the project, show its chart, check code, check formatting or format Python files. Tasks explicitly use this project's Conda environment.
+
+From an activated terminal:
+
+```bat
+python -m ruff check .
+python -m ruff format --check .
+python run.py --show
+```
+
+`Format Python code` changes formatting; the check tasks only report results. Where tests already exist, use **Run existing tests** or the Testing sidebar. A successful code check does not replace checking the dataset or evaluating a model.

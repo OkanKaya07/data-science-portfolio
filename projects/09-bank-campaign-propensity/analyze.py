@@ -79,9 +79,27 @@ def load_data() -> pd.DataFrame:
     with ZipFile(BytesIO(nested_archive)) as nested, nested.open(CSV_MEMBER) as csv_file:
         frame = pd.read_csv(csv_file, sep=";")
     expected_columns = {
-        "age", "job", "marital", "education", "default", "housing", "loan", "contact", "month",
-        "day_of_week", "duration", "campaign", "pdays", "previous", "poutcome", "emp.var.rate",
-        "cons.price.idx", "cons.conf.idx", "euribor3m", "nr.employed", "y",
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "day_of_week",
+        "duration",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome",
+        "emp.var.rate",
+        "cons.price.idx",
+        "cons.conf.idx",
+        "euribor3m",
+        "nr.employed",
+        "y",
     }
     if frame.shape != (41_188, 21) or set(frame.columns) != expected_columns:
         raise ValueError("Unexpected UCI Bank Marketing table shape or schema.")
@@ -105,7 +123,9 @@ def prepare_features(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     # Keep a numeric sentinel alongside the explicit flag.  Unlike NaN, this
     # remains a valid feature even in early time folds where no earlier contact
     # has yet occurred in the training rows.
-    features["days_since_previous_contact"] = np.where(features["pdays"].ne(999), features["pdays"], -1)
+    features["days_since_previous_contact"] = np.where(
+        features["pdays"].ne(999), features["pdays"], -1
+    )
     features = features.drop(columns=["pdays"])
     if "duration" in features or not set(target.unique()).issubset({0, 1}):
         raise AssertionError("Leakage exclusion or target encoding failed.")
@@ -118,7 +138,13 @@ def make_models(features: pd.DataFrame) -> dict[str, Pipeline]:
     categorical_columns = [column for column in features.columns if column not in numeric_columns]
     preprocessing = ColumnTransformer(
         transformers=[
-            ("numeric", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), numeric_columns),
+            (
+                "numeric",
+                Pipeline(
+                    [("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]
+                ),
+                numeric_columns,
+            ),
             (
                 "categorical",
                 Pipeline(
@@ -132,11 +158,18 @@ def make_models(features: pd.DataFrame) -> dict[str, Pipeline]:
         ]
     )
     return {
-        "dummy_prior": Pipeline([("preprocess", clone(preprocessing)), ("model", DummyClassifier(strategy="prior"))]),
+        "dummy_prior": Pipeline(
+            [("preprocess", clone(preprocessing)), ("model", DummyClassifier(strategy="prior"))]
+        ),
         "logistic_regression": Pipeline(
             [
                 ("preprocess", clone(preprocessing)),
-                ("model", LogisticRegression(C=0.5, max_iter=1_000, random_state=RANDOM_STATE, solver="liblinear")),
+                (
+                    "model",
+                    LogisticRegression(
+                        C=0.5, max_iter=1_000, random_state=RANDOM_STATE, solver="liblinear"
+                    ),
+                ),
             ]
         ),
         "random_forest": Pipeline(
@@ -168,7 +201,9 @@ def top_capacity_mask(probabilities: np.ndarray, fraction: float = CAPACITY_FRAC
     return mask
 
 
-def targeting_metrics(target: np.ndarray, probabilities: np.ndarray, fraction: float = CAPACITY_FRACTION) -> dict[str, float | int]:
+def targeting_metrics(
+    target: np.ndarray, probabilities: np.ndarray, fraction: float = CAPACITY_FRACTION
+) -> dict[str, float | int]:
     """Report ranking metrics and response concentration under a fixed call capacity."""
     target = np.asarray(target, dtype=int)
     probabilities = np.asarray(probabilities, dtype=float)
@@ -190,7 +225,9 @@ def targeting_metrics(target: np.ndarray, probabilities: np.ndarray, fraction: f
     }
 
 
-def evaluate_time_folds(models: dict[str, Pipeline], features: pd.DataFrame, target: pd.Series) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
+def evaluate_time_folds(
+    models: dict[str, Pipeline], features: pd.DataFrame, target: pd.Series
+) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
     """Fit each candidate on earlier rows and validate it on later rows only."""
     splitter = TimeSeriesSplit(n_splits=5)
     records: list[dict[str, float | int | str]] = []
@@ -243,7 +280,9 @@ def run() -> pd.DataFrame:
     comparison["selected"] = comparison["model"].eq(selected_name).map({True: "yes", False: "no"})
     for column in holdout_metrics:
         comparison[column] = np.nan
-    comparison.loc[comparison["model"].eq(selected_name), list(holdout_metrics)] = list(holdout_metrics.values())
+    comparison.loc[comparison["model"].eq(selected_name), list(holdout_metrics)] = list(
+        holdout_metrics.values()
+    )
     comparison.to_csv(REPORTS_DIR / "model_comparison.csv", index=False, float_format="%.6f")
 
     holdout_selected = top_capacity_mask(holdout_probabilities)
@@ -254,7 +293,9 @@ def run() -> pd.DataFrame:
             "predicted_subscription_probability": holdout_probabilities[holdout_selected],
         }
     ).sort_values("predicted_subscription_probability", ascending=False)
-    selected_contacts.to_csv(REPORTS_DIR / "holdout_targeted_contacts.csv", index=False, float_format="%.6f")
+    selected_contacts.to_csv(
+        REPORTS_DIR / "holdout_targeted_contacts.csv", index=False, float_format="%.6f"
+    )
 
     summary = {
         "data_source": "UCI Machine Learning Repository: Bank Marketing (Moro et al., 2014)",
@@ -278,7 +319,9 @@ def run() -> pd.DataFrame:
         "pandas": pd.__version__,
         "scikit_learn": sklearn.__version__,
     }
-    (REPORTS_DIR / "run_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (REPORTS_DIR / "run_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
     return comparison
 
 

@@ -17,22 +17,6 @@
       "problemMatcher": []
     },
     {
-      "label": "Check project environment",
-      "type": "shell",
-      "command": "conda",
-      "args": [
-        "run",
-        "-n",
-        "Customer-Segmentation",
-        "python",
-        "validate_setup.py"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
       "label": "Run project",
       "type": "shell",
       "command": "conda",

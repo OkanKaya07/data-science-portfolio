@@ -5,7 +5,6 @@ This project contains its own code, reports, Conda recipe and VS Code configurat
 ## Files and responsibilities
 
 - `environment.yml`: Conda environment named **Bank-Campaign-Propensity**.
-- `requirements.txt`: the same pinned Python packages, for pip users.
 - `.gitignore`: excludes caches, credentials and local raw-data/database files.
 - `run.py`: validates saved reports and redraws the chart; `--refresh` recomputes analysis.
 - `plot_results.py`: chart code with validation checks and function docstrings.
@@ -20,7 +19,6 @@ Open Anaconda Prompt or a terminal where `conda --version` works. Use **File →
 ```bat
 conda env create -f environment.yml
 conda activate Bank-Campaign-Propensity
-python validate_setup.py
 python run.py
 python run.py --show
 ```
@@ -35,7 +33,7 @@ If the terminal does not recognize `conda`, open Anaconda Prompt and run `conda 
 2. Open `Ctrl+Shift+P` → **Python: Select Interpreter** → choose **Bank-Campaign-Propensity**.
 3. Open a new terminal; verify `python -c "import sys; print(sys.executable)"` points to that environment.
 4. Run `python run.py --show`, or choose **Run project and show chart** and press `F5`.
-5. **Terminal → Run Task** offers creation, setup checking and running tasks. These use `conda run -n Bank-Campaign-Propensity` so they do not depend on implicit terminal activation.
+5. **Terminal → Run Task** offers environment creation and running tasks. These use `conda run -n Bank-Campaign-Propensity` so they do not depend on implicit terminal activation.
 
 The editor's selected interpreter and an already-open terminal can differ. The executable check above is how I confirm what actually runs. No machine-specific interpreter path is committed.
 
@@ -138,7 +136,8 @@ Tested with Python 3.12.14, NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1.8.0. Fr
 
 ```sh
 cd projects/09-bank-campaign-propensity
-python -m pip install -r requirements.txt
+conda env create -f environment.yml
+conda activate Bank-Campaign-Propensity
 python -m unittest discover -s . -p 'test_*.py' -v
 python analyze.py
 ```

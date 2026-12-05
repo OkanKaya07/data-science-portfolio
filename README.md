@@ -8,7 +8,7 @@ I graduated first in Mathematics at Yeditepe University and am looking for a wor
 
 ## Start here
 
-For local Python setup, the [standalone projects](standalone/README.md) each have a matching Conda environment, their own files, documented functions and VS Code run instructions. They can be copied into separate Desktop folders without importing another project's code.
+For local Python setup, the [project folders](projects) each have a matching Conda environment, their own files, documented functions and VS Code run instructions. They can be copied into separate Desktop folders without importing another project's code.
 
 Start with my SQL analysis and Python ETL pipeline, then explore the Excel dashboard. Each project links to the data, code and saved results, with an explanation of the choices I made and what the results can tell us.
 
@@ -39,21 +39,21 @@ My current courses cover deep learning, optimization, simulation techniques and 
 
 ## Run locally
 
-Each of the six standalone Python projects has its own folder, named Conda environment, `environment.yml`, `requirements.txt`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
+Each of the six Python projects has its own folder, named Conda environment, `environment.yml`, `requirements.txt`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
 
 | Project | Environment and setup |
 |---|---|
-| Retail analytics | [Retail-Analytics](standalone/Retail-Analytics/README.md) |
-| Customer segmentation | [Customer-Segmentation](standalone/Customer-Segmentation/README.md) |
-| Bike demand | [Bike-Demand](standalone/Bike-Demand/README.md) |
-| Air quality | [Air-Quality](standalone/Air-Quality/README.md) |
-| Diagnostic risk classification | [Diagnostic-Risk-Classification](standalone/Diagnostic-Risk-Classification/README.md) |
-| Bank campaign propensity | [Bank-Campaign-Propensity](standalone/Bank-Campaign-Propensity/README.md) |
+| Retail analytics | [Retail-Analytics](projects/01-retail-analytics/README.md) |
+| Customer segmentation | [Customer-Segmentation](projects/02-customer-segmentation/README.md) |
+| Bike demand | [Bike-Demand](projects/03-bike-demand/README.md) |
+| Air quality | [Air-Quality](projects/05-python-air-quality/README.md) |
+| Diagnostic risk classification | [Diagnostic-Risk-Classification](projects/08-diagnostic-risk-classification/README.md) |
+| Bank campaign propensity | [Bank-Campaign-Propensity](projects/09-bank-campaign-propensity/README.md) |
 
 For example, from the repository root:
 
 ```bash
-cd standalone/Retail-Analytics
+cd projects/01-retail-analytics
 conda env create -f environment.yml
 conda activate Retail-Analytics
 python validate_setup.py

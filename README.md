@@ -39,7 +39,7 @@ My current courses cover deep learning, optimization, simulation techniques and 
 
 ## Run locally
 
-Each of the six Python projects has its own folder, named Conda environment, `environment.yml`, `requirements.txt`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
+Each of the six Python projects has its own folder, named Conda environment, `environment.yml`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
 
 | Project | Environment and setup |
 |---|---|
@@ -56,7 +56,6 @@ For example, from the repository root:
 cd projects/01-retail-analytics
 conda env create -f environment.yml
 conda activate Retail-Analytics
-python validate_setup.py
 python run.py
 ```
 

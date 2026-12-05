@@ -39,25 +39,34 @@ My current courses cover deep learning, optimization, simulation techniques and 
 
 ## Run locally
 
-The Python, SQL and R projects have `vscode.ipynb` notebooks with inline charts and saved outputs. The R notebook executes real R through `Rscript`; the Excel project stays in Microsoft Excel. Open it in VS Code and choose **Run All**. Install `requirements-notebooks.txt` for this option. [Notebook setup and screenshots](docs/vscode/README.md).
+Each of the six standalone Python projects has its own folder, named Conda environment, `environment.yml`, `requirements.txt`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
 
-[VS Code notebooks, code and charts](docs/vscode/README.md)
+| Project | Environment and setup |
+|---|---|
+| Retail analytics | [Retail-Analytics](standalone/Retail-Analytics/README.md) |
+| Customer segmentation | [Customer-Segmentation](standalone/Customer-Segmentation/README.md) |
+| Bike demand | [Bike-Demand](standalone/Bike-Demand/README.md) |
+| Air quality | [Air-Quality](standalone/Air-Quality/README.md) |
+| Diagnostic risk classification | [Diagnostic-Risk-Classification](standalone/Diagnostic-Risk-Classification/README.md) |
+| Bank campaign propensity | [Bank-Campaign-Propensity](standalone/Bank-Campaign-Propensity/README.md) |
 
-Python 3.12 recommended. From the repository root:
+For example, from the repository root:
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements.txt
+cd standalone/Retail-Analytics
+conda env create -f environment.yml
+conda activate Retail-Analytics
+python validate_setup.py
 python run.py
-python -m unittest discover -s tests -v
-python -m unittest discover -s projects/05-python-air-quality -v
 ```
 
-`run.py` downloads the original UCI archives and runs projects 1–3. Use `python run.py --download-only` if you only need the data. Projects 4–9 have their own instructions on the linked pages.
+Open that project folder in VS Code and choose its matching environment with **Python: Select Interpreter**. Run `python run.py --show` to view its chart. The default run redraws saved analysis results; `python run.py --refresh` downloads the source data and recomputes the analysis. Each project's README explains its data, commands and checks, with a cursor-free VS Code screenshot and verification log. If the environment already exists, use `conda env update -f environment.yml --prune` instead of creating it again.
 
-I keep the reports, charts, Excel workbook and source hashes in Git. Raw archives, local caches and SQLite databases are ignored. The tests use small constructed cases to check edge cases; the reported analysis results come from the real source data. Do not load pickle caches from third parties; delete your local `data/cache/` to rebuild.
+The Excel workbook and R projects retain their own setup instructions on their project pages. The [existing VS Code notebooks](docs/vscode/README.md) remain available as another way to explore the original analyses; their notebook-specific dependencies and R requirements are described there.
+
+The repository-level `run.py` is the original combined pipeline for projects 1–3. The independent folders above are the starting point for running one Python project at a time.
+
+I keep reports, charts, the Excel workbook and source hashes in Git. Installed Conda environments, raw archives, caches and local databases stay on your computer; GitHub contains the environment recipes needed to recreate the setup. The tests use small constructed cases to check edge cases; the reported analysis results come from the real source data. Do not load pickle caches from third parties.
 
 ## Evidence and reproducibility
 

@@ -45,6 +45,7 @@ RANDOM_STATE = 42
 
 
 def sha256(path: Path) -> str:
+    """Calculate a streaming SHA-256 digest without loading the complete archive into memory."""
     digest = hashlib.sha256()
     with path.open("rb") as source:
         for chunk in iter(lambda: source.read(1_048_576), b""):

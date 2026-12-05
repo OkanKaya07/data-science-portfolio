@@ -13,19 +13,23 @@ ROW='10/03/2004;18.00.00;2,6;-200;113;13,6;48,9\n'
 
 class PipelineTests(unittest.TestCase):
     def test_decimal_and_missing_sentinel(self):
+        """Check that decimal and missing sentinel."""
         rows,audit=aq.parse(HEADER+ROW)
         self.assertEqual(rows[0].co_mg_m3,2.6)
         self.assertIsNone(rows[0].benzene_ug_m3)
         self.assertEqual(audit['missing_values']['benzene_ug_m3'],1)
 
     def test_invalid_schema_and_dates_fail(self):
+        """Check that invalid schema and dates fail."""
         for text in ['Date;Time\n',HEADER+ROW.replace('10/03/2004','32/03/2004')]:
             with self.assertRaises(ValueError):aq.parse(text)
 
     def test_duplicate_timestamp_fails(self):
+        """Check that duplicate timestamp fails."""
         with self.assertRaisesRegex(ValueError,'Duplicate timestamp'):aq.parse(HEADER+ROW+ROW)
 
     def test_rerun_does_not_duplicate(self):
+        """Check that rerun does not duplicate."""
         rows,_=aq.parse(HEADER+ROW)
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
             path=Path(directory)/'test.sqlite'
@@ -35,6 +39,7 @@ class PipelineTests(unittest.TestCase):
                 self.assertIsNone(con.execute('SELECT benzene_ug_m3 FROM observations').fetchone()[0])
 
     def test_nonfinite_values_fail(self):
+        """Check that nonfinite values fail."""
         with self.assertRaises(ValueError):aq.number('NaN')
 
 if __name__=='__main__':unittest.main()

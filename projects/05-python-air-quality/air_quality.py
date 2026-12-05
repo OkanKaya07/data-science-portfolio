@@ -28,6 +28,7 @@ class Observation:
     humidity_pct: float | None
 
 def number(value: str) -> float | None:
+    """Parse a decimal-comma sensor value; preserve zero and map missing markers to None."""
     if not value.strip():
         return None
     parsed = float(value.replace(',', '.'))
@@ -38,6 +39,7 @@ def number(value: str) -> float | None:
     return parsed
 
 def parse(source: str) -> tuple[list[Observation], dict]:
+    """Validate semicolon-separated observations, reject duplicate timestamps and collect missingness."""
     reader = csv.DictReader(io.StringIO(source), delimiter=';')
     required = {'Date', 'Time', *FIELDS}
     if not required.issubset(reader.fieldnames or []):
@@ -79,6 +81,7 @@ def load_database(rows: list[Observation], database: Path) -> None:
             con.execute('ALTER TABLE observations_stage RENAME TO observations')
 
 def run(archive: Path, output: Path, min_hours: int = 18) -> dict:
+    """Execute the complete analysis and save its reports and reproducibility information."""
     output.mkdir(parents=True, exist_ok=True)
     if not archive.exists():
         archive.parent.mkdir(parents=True, exist_ok=True)
@@ -109,9 +112,10 @@ def run(archive: Path, output: Path, min_hours: int = 18) -> dict:
     return audit
 
 def main() -> None:
+    """Parse command-line options and run the requested project workflow."""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive',type=Path,default=Path('data/raw/air.zip'))
-    parser.add_argument('--output',type=Path,default=Path('projects/05-python-air-quality/reports'))
+    parser.add_argument('--output',type=Path,default=Path('reports'))
     parser.add_argument('--min-hours',type=int,choices=range(1,25),default=18)
     args=parser.parse_args()
     logging.basicConfig(level=logging.INFO,format='%(levelname)s %(message)s')

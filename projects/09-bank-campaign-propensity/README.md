@@ -1,5 +1,70 @@
 # Bank campaign propensity targeting
 
+This project contains its own code, reports, Conda recipe and VS Code configuration. Open this folder directly to run it independently.
+
+## Files and responsibilities
+
+- `environment.yml`: Conda environment named **Bank-Campaign-Propensity**.
+- `requirements.txt`: the same pinned Python packages, for pip users.
+- `.gitignore`: excludes caches, credentials and local raw-data/database files.
+- `run.py`: validates saved reports and redraws the chart; `--refresh` recomputes analysis.
+- `plot_results.py`: chart code with validation checks and function docstrings.
+- `reports/`: committed historical results, so the first chart needs no download.
+- `results/`: generated chart images.
+- `.vscode/`: run/debug configuration and named terminal tasks.
+
+## Create and activate the environment
+
+Open Anaconda Prompt or a terminal where `conda --version` works. Use **File → Open Folder** in VS Code to open this exact folder, then **Terminal → New Terminal**. Check that the terminal is in this folder before running:
+
+```bat
+conda env create -f environment.yml
+conda activate Bank-Campaign-Propensity
+python validate_setup.py
+python run.py
+python run.py --show
+```
+
+Create the environment once. On later visits only activate it. Conda normally stores the environment under Anaconda's `envs` directory; it does not have to live inside the project. The YAML is the portable recipe, not an installed environment. Creating it requires access to Conda channels and PyPI. The first run uses bundled saved results; it does not retrain anything.
+
+If the terminal does not recognize `conda`, open Anaconda Prompt and run `conda init cmd.exe`, then restart the VS Code terminal. For Git Bash use `conda init bash` instead. Do not mix commands from different shell syntaxes.
+
+## Select Python in VS Code
+
+1. Install the Microsoft Python and Python Debugger extensions if needed.
+2. Open `Ctrl+Shift+P` → **Python: Select Interpreter** → choose **Bank-Campaign-Propensity**.
+3. Open a new terminal; verify `python -c "import sys; print(sys.executable)"` points to that environment.
+4. Run `python run.py --show`, or choose **Run project and show chart** and press `F5`.
+5. **Terminal → Run Task** offers creation, setup checking and running tasks. These use `conda run -n Bank-Campaign-Propensity` so they do not depend on implicit terminal activation.
+
+The editor's selected interpreter and an already-open terminal can differ. The executable check above is how I confirm what actually runs. No machine-specific interpreter path is committed.
+
+## Recompute the analysis
+
+```bat
+conda activate Bank-Campaign-Propensity
+python run.py --refresh
+```
+
+This may download the official source dataset and refit models, taking longer than the saved-report redraw. Local caches are ignored by Git. A new library version or platform can produce slightly different numerical/model results; review changes rather than overwriting reported conclusions blindly.
+
+## Update or leave the environment
+
+```bat
+conda env update -f environment.yml --prune
+conda deactivate
+```
+
+If the named environment already exists, use the update command rather than creating it again. Keep API keys and private data outside tracked files. Function explanations use real `"""docstrings"""` inside their definitions, so VS Code hover/help can display them.
+
+## Environment check in VS Code
+
+The terminal run below checked all seven independent environments before these files were moved into the project directories. This project also has its own detailed [verification log](verification.txt).
+
+![Project environment and successful terminal checks](docs/vscode-environment.png)
+
+## Analysis and findings
+
 [← All projects](../../README.md#projects) · [Source code](analyze.py) · [Model comparison](reports/model_comparison.csv) · [Run record](reports/run_summary.json)
 
 **Tools:** Python, pandas, scikit-learn and temporal validation
@@ -90,7 +155,3 @@ python plot_results.py
 The shared [portfolio chart script](../../plot_results.py) also opens this comparison from the saved evaluation: run `python plot_results.py --project 09 --show` from the repository root. The bars describe observed subscription rates, not the causal effect of contacting people.
 
 **Citation:** Moro, S., Rita, P., & Cortez, P. (2014). *Bank Marketing* [Dataset]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5K306](https://doi.org/10.24432/C5K306). Associated study: *A Data-Driven Approach to Predict the Success of Bank Telemarketing*, *Decision Support Systems*, 62, 22–31.
-
-## Standalone Conda project
-
-The [self-contained Bank-Campaign-Propensity folder](../../standalone/Bank-Campaign-Propensity/README.md) includes `environment.yml`, `.gitignore`, function docstrings and VS Code terminal instructions. It can be copied to the Desktop and run independently.

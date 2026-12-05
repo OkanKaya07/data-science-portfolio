@@ -57,7 +57,7 @@ If the named environment already exists, use the update command rather than crea
 
 ## Environment check in VS Code
 
-The terminal run below checked all seven independent environments before these files were moved into the project directories. This project also has its own detailed [verification log](verification.txt).
+The terminal run below checked all seven independent environments before these files were moved into the project directories.
 
 ![Project environment and successful terminal checks](docs/vscode-environment.png)
 

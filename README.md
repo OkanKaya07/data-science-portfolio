@@ -1,16 +1,14 @@
 # Hi, I’m Okan 👋
 
-I’m studying Industrial Mathematics at TU Dortmund. My interests are data analysis, machine learning and bioinformatics, with mathematics as the common starting point.
+I’m an Industrial Mathematics MSc student at TU Dortmund and a Mathematics graduate from Yeditepe University, where I finished first in my department. This portfolio is where I practise turning raw data into reports and models whose results I can check and explain.
 
-I graduated first in Mathematics at Yeditepe University and am looking for a working student role around Dortmund.
+My main interests are data analytics, data engineering and AI. I’m looking for a working student role in Dortmund and the surrounding NRW area, for 15–20 hours per week alongside my studies. Expected graduation: June 2028.
 
 [Portfolio website](https://okankaya07.github.io/) · [LinkedIn](https://www.linkedin.com/in/okan-kaya-708a2a279) · [Email](mailto:okankaya0207@gmail.com)
 
 ## Start here
 
-For local Python setup, the [project folders](projects) each have a matching Conda environment, their own files, documented functions and VS Code run instructions. They can be copied into separate Desktop folders without importing another project's code.
-
-Start with my SQL analysis and Python ETL pipeline, then explore the Excel dashboard. Each project links to the data, code and saved results, with an explanation of the choices I made and what the results can tell us.
+Start with the three projects below: SQL reporting, a Python validation pipeline and an Excel dashboard. They show how I handle incomplete records, define calculations and compare reported totals with their inputs. These are personal projects using historical datasets; they do not represent deployed business systems or measured commercial impact.
 
 <table>
 <tr>
@@ -19,6 +17,10 @@ Start with my SQL analysis and Python ETL pipeline, then explore the Excel dashb
 <td width="33%" valign="top"><a href="projects/04-excel-bike-operations/README.md"><strong>Bike operations · Excel</strong></a><br><a href="projects/04-excel-bike-operations/README.md"><img src="projects/04-excel-bike-operations/excel-charts.jpg" alt="Excel bike dashboard with year and day-type filters" width="280"></a><br>731 daily records, year and day-type filters, and formulas checked across all nine selections.<br><a href="projects/04-excel-bike-operations/bike_operations.xlsx">Workbook</a> · <a href="projects/04-excel-bike-operations/verification.json">Checks</a></td>
 </tr>
 </table>
+
+For machine learning, [Bank Campaign Propensity](projects/09-bank-campaign-propensity/README.md) shows a different set of decisions: excluding post-call information, validating on later records and reporting a fixed 15% selection policy. The later holdout has a different subscription rate from the development period, so the README discusses that change rather than treating the result as a guaranteed business gain.
+
+To run one Python project, open its own [project folder](projects) and follow its README. Each has a named Conda environment, `environment.yml`, documented functions, `.gitignore` and VS Code instructions.
 
 ## Projects
 
@@ -35,7 +37,9 @@ Start with my SQL analysis and Python ETL pipeline, then explore the Excel dashb
 | [Bank campaign propensity](projects/09-bank-campaign-propensity/README.md) | Python · pandas · scikit-learn | Rank pre-contact subscription propensity with earlier-to-later validation and a fixed capacity policy | [Code](projects/09-bank-campaign-propensity/analyze.py) · [Output](projects/09-bank-campaign-propensity/reports/model_comparison.csv) |
 ## About my studies
 
-My current courses cover deep learning, optimization, simulation techniques and numerical methods. During my mathematics degree, I worked on fractals with Python. I also completed preparatory biotechnology coursework, which gives some background for the expression-data projects here.
+My current courses cover deep learning, optimization, simulation techniques, numerical linear algebra and numerical methods for PDEs. My Mathematics senior project explored fractals with Python. Earlier preparatory biotechnology coursework also gave me context for the expression-data analyses in this collection.
+
+Outside my studies, I prepared Excel application and enrollment reports and maintained Salesforce records at Yeditepe University's International Office during June–August 2026. I'm now extending my SQL practice in [My Data Engineering Journey](https://github.com/OkanKaya07/my-data-engineering-journey), with MotherDuck notebooks and English notes.
 
 ## Run locally
 
@@ -89,6 +93,6 @@ These two datasets are distributed by UCI under CC BY 4.0. Derived data and char
 
 The project explanations take presentation inspiration from [Luke Barousse's Python Data Analytics Course](https://github.com/lukebarousse/Python_Data_Analytics_Course/tree/main/3_Project). The data, code and results for this portfolio are linked above.
 
-These projects were developed with AI assistance in coding and documentation. The linked scripts, datasets and output files document how the results were produced.
+For each analysis, I link the scripts, data sources and outputs and explain the assumptions that affect the interpretation. AI tools are part of my coding and documentation workflow; the source files and validation checks are available for review.
 
 Türkçe: Bu repo gerçek verilerle hazırlanmış dokuz proje içerir. Excel, Python, SQL, makine öğrenmesi ve R biyoinformatik çalışmalarında ne yaptığımı, sonuçları ve sınırlamaları İngilizce anlattım.

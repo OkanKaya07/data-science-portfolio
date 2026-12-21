@@ -53,11 +53,11 @@ conda env update -f environment.yml --prune
 conda deactivate
 ```
 
-If the named environment already exists, use the update command rather than creating it again. Keep API keys and private data outside tracked files. Function explanations use real `"""docstrings"""` inside their definitions, so VS Code hover/help can display them.
+If the named environment already exists, use the update command rather than creating it again. Keep API keys and private data outside tracked files.
 
 ## Environment check in VS Code
 
-This project is running in VS Code with its own activated Conda environment. The default run checks committed reports and saves the chart; it does not refit models or download raw data. Open the saved PNG in VS Code to inspect the result.
+Run `python run.py` to check the saved reports and create the chart shown below.
 
 ![Project code and Git Bash run](docs/vscode-environment.png)
 

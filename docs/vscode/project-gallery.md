@@ -2,7 +2,7 @@
 
 [All projects](../../README.md#projects) · [Git Bash guide](git-bash-workflow.md)
 
-Each capture shows real code, an activated project environment, a saved-report run and its PNG opened in VS Code. These runs validate existing reports and redraw charts; they do not retrain the models. The mouse pointer is outside the captured area.
+Each view shows the chart code, terminal output and saved figure. These runs redraw the saved reports without retraining the models.
 
 ## Retail-Analytics
 

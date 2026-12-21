@@ -1,5 +1,5 @@
 {
-  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
   "python.terminal.activateEnvironment": true,
   "python.analysis.typeCheckingMode": "basic",
   "python.analysis.diagnosticMode": "openFilesOnly",
@@ -25,5 +25,16 @@
     "-p",
     "test_*.py"
   ],
-  "sqltools.useNodeRuntime": true
+  "sqltools.useNodeRuntime": true,
+  "terminal.integrated.profiles.windows": {
+    "Git Bash": {
+      "path": "${env:ProgramFiles}\\Git\\bin\\bash.exe",
+      "args": [
+        "--login",
+        "-i"
+      ]
+    }
+  },
+  "gitlens.currentLine.enabled": false,
+  "editor.minimap.enabled": false
 }

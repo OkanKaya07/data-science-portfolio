@@ -14,9 +14,9 @@ This project contains its own code, reports, Conda recipe and VS Code configurat
 
 ## Create and activate the environment
 
-Open Anaconda Prompt or a terminal where `conda --version` works. Use **File → Open Folder** in VS Code to open this exact folder, then **Terminal → New Terminal**. Check that the terminal is in this folder before running:
+Use the integrated **Git Bash** terminal in VS Code. Check that Conda is available. Use **File → Open Folder** in VS Code to open this exact folder, then **Terminal → New Terminal**. Check that the terminal is in this folder before running:
 
-```bat
+```bash
 conda env create -f environment.yml
 conda activate Bank-Campaign-Propensity
 python run.py
@@ -25,7 +25,7 @@ python run.py --show
 
 Create the environment once. On later visits only activate it. Conda normally stores the environment under Anaconda's `envs` directory; it does not have to live inside the project. The YAML is the portable recipe, not an installed environment. Creating it requires access to Conda channels and PyPI. The first run uses bundled saved results; it does not retrain anything.
 
-If the terminal does not recognize `conda`, open Anaconda Prompt and run `conda init cmd.exe`, then restart the VS Code terminal. For Git Bash use `conda init bash` instead. Do not mix commands from different shell syntaxes.
+If Git Bash cannot find Conda, run **conda init bash** once from Anaconda Prompt, then close and reopen the VS Code terminal. Choose **Git Bash** from the terminal profile menu; the project configuration selects it by default.
 
 ## Select Python in VS Code
 
@@ -39,7 +39,7 @@ The editor's selected interpreter and an already-open terminal can differ. The e
 
 ## Recompute the analysis
 
-```bat
+```bash
 conda activate Bank-Campaign-Propensity
 python run.py --refresh
 ```
@@ -48,7 +48,7 @@ This may download the official source dataset and refit models, taking longer th
 
 ## Update or leave the environment
 
-```bat
+```bash
 conda env update -f environment.yml --prune
 conda deactivate
 ```
@@ -57,9 +57,9 @@ If the named environment already exists, use the update command rather than crea
 
 ## Environment check in VS Code
 
-The terminal run below checked all seven independent environments before these files were moved into the project directories.
+This project is running in VS Code with its own activated Conda environment. The default run checks committed reports and saves the chart; it does not refit models or download raw data. Open the saved PNG in VS Code to inspect the result.
 
-![Project environment and successful terminal checks](docs/vscode-environment.png)
+![Project code and Git Bash run](docs/vscode-environment.png)
 
 ## Analysis and findings
 
@@ -74,10 +74,6 @@ How many observed subscriptions fall into the highest-scored **15%** of a later 
 ## Code and chart in VS Code
 
 Open [analyze.py](analyze.py) for time-based validation and the fixed 15% capacity policy. Run [vscode.ipynb](vscode.ipynb) in VS Code to compare the saved full-holdout and selected-contact subscription rates. This redraw validates the saved summary; it neither retrains the ranking model nor estimates causal uplift. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
-
-![Original project source in VS Code](../../docs/vscode/09-code.png)
-
-![Bank campaign propensity code and chart in VS Code](../../docs/vscode/09-notebook.png)
 
 ## What went into the model
 
@@ -168,7 +164,7 @@ Open this project folder, select its named Conda interpreter, then activate the 
 
 From an activated terminal:
 
-```bat
+```bash
 python -m ruff check .
 python -m ruff format --check .
 python run.py --show

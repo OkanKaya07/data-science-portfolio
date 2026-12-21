@@ -1,3 +1,4 @@
+# Recreate this project environment with: conda env create -f environment.yml
 name: Air-Quality
 channels:
   - defaults

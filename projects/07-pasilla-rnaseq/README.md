@@ -10,10 +10,6 @@ I compared three Pasilla knockdown libraries with four controls to see how treat
 
 The normalization and PCA calculation are in [analyze.py](analyze.py). Open [vscode.ipynb](vscode.ipynb) in VS Code and choose **Run All** to validate and plot the seven saved sample coordinates. Colors show condition and marker shapes show read layout; the figure remains exploratory. See the [VS Code setup](../../docs/vscode/README.md) for dependencies.
 
-![Original project source in VS Code](../../docs/vscode/07-code.png)
-
-![Pasilla rnaseq code and chart in VS Code](../../docs/vscode/07-notebook.png)
-
 ## From counts to sample differences
 
 The [Bioconductor pasilla counts and annotations](https://github.com/bioc/pasilla/tree/3c91e8df8add3549129e46b7a7a078fda4e2755a/inst/extdata) come from the Brooks et al. experiment. These are Drosophila gene counts that have already been aligned and summarized. Both the four untreated libraries and the three knockdown libraries include both read layouts.
@@ -58,13 +54,24 @@ The screenshots show the normalization and PCA code, [samples.csv](reports/sampl
 
 Run `python plot_results.py --project 07 --show` from the repository root to open this view. The [chart code](../../plot_results.py) retains both condition and sequencing layout, so the seven libraries can be compared without hiding either annotation. It reads the saved scores rather than recomputing PCA or testing differential expression.
 
-## Run it
+## Run it in VS Code
 
-From the repository root, use Python 3.12. The script downloads two study files from a pinned commit, verifies their Git blob hashes, and regenerates the CSVs and SVG. Tested with NumPy 2.3.5 and pandas 3.0.1.
+Open this project folder and choose **Git Bash** in the terminal.
 
-```sh
-python -m pip install numpy==2.3.5 pandas==3.0.1
-python projects/07-pasilla-rnaseq/analyze.py
+```bash
+conda env create -f environment.yml
+conda activate Pasilla-RNAseq
+python run.py
 ```
+
+Choose **Pasilla-RNAseq** with **Python: Select Interpreter**. Open the saved PNG under **results/** in VS Code, or use `python run.py --show` for a separate figure window. The default run validates seven saved samples and redraws their coordinates; it does not recompute PCA.
+
+Use `python run.py --refresh` to download the pinned study files, verify their content and recompute the CSVs and original SVG. The comparison remains descriptive, not a significance test.
+
+If the environment exists, use `conda env update -f environment.yml --prune`. On later visits only activate it. Use `conda deactivate` when finished. If Git Bash cannot activate Conda, see the [Git Bash setup guide](../../docs/vscode/git-bash-workflow.md).
+
+## Environment and chart in VS Code
+
+![Pasilla code, Git Bash run and PCA chart](docs/vscode-environment.png)
 
 **Source:** Brooks et al., *Conservation of an RNA regulatory map between Drosophila and mammals* (2011). [Bioconductor dataset and citation](https://bioconductor.org/packages/pasilla/). Input data retain their original terms.

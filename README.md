@@ -27,8 +27,8 @@ To run one Python project, open its own [project folder](projects) and follow it
 | Project | Tools | What to look for | Open |
 |---|---|---|---|
 | [Retail sales](projects/01-retail-analytics/README.md) | Python · pandas · SQLite · Matplotlib | Monthly positive sales and order counts | [Code](sql/retail.sql) · [Output](reports/monthly_sales.csv) |
-| [Customer segmentation](projects/02-customer-segmentation/README.md) | Python · pandas · NumPy · scikit-learn | Compare recency, frequency and spend | [Code](run.py) · [Output](reports/segment_profiles.csv) |
-| [Bike rental demand](projects/03-bike-demand/README.md) | Python · pandas · scikit-learn · Matplotlib | Evaluate demand estimates on later dates | [Code](run.py) · [Output](reports/bike_metrics.csv) |
+| [Customer segmentation](projects/02-customer-segmentation/README.md) | Python · pandas · NumPy · scikit-learn | Compare recency, frequency and spend | [Code](projects/02-customer-segmentation/analyze.py) · [Output](projects/02-customer-segmentation/reports/segment_profiles.csv) |
+| [Bike rental demand](projects/03-bike-demand/README.md) | Python · pandas · scikit-learn · Matplotlib | Evaluate demand estimates on later dates | [Code](projects/03-bike-demand/analyze.py) · [Output](projects/03-bike-demand/reports/bike_metrics.csv) |
 | [Excel operations](projects/04-excel-bike-operations/README.md) | Excel · SUMIFS · COUNTIFS · JavaScript | Filter demand by year and day type; inspect formulas and reconciled totals | [Code](projects/04-excel-bike-operations/build_workbook.mjs) · [Output](projects/04-excel-bike-operations/bike_operations.xlsx) |
 | [Air-quality pipeline](projects/05-python-air-quality/README.md) | Python standard library · SQLite · unittest | Keep missing readings visible in daily summaries | [Code](projects/05-python-air-quality/air_quality.py) · [Output](projects/05-python-air-quality/reports/daily_summary.csv) |
 | [Leukemia expression](projects/06-r-bioinformatics/README.md) | Base R · Welch tests · PCA | Explore variation across 38 tumor samples | [Code](projects/06-r-bioinformatics/analyze.R) · [Output](projects/06-r-bioinformatics/reports/summary.csv) |
@@ -43,13 +43,16 @@ Outside my studies, I prepared Excel application and enrollment reports and main
 
 ## Run locally
 
-Each of the six Python projects has its own folder, named Conda environment, `environment.yml`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
+Use the [VS Code and Git Bash guide](docs/vscode/git-bash-workflow.md) for environment setup, opening charts and publishing changes. [Browse the project screenshots](docs/vscode/project-gallery.md).
+
+Each of the seven Python projects has its own folder, named Conda environment, `environment.yml`, `.gitignore` and VS Code run configuration. Choose a project below and follow its README; you do not need to install every project's dependencies together.
 
 | Project | Environment and setup |
 |---|---|
 | Retail analytics | [Retail-Analytics](projects/01-retail-analytics/README.md) |
 | Customer segmentation | [Customer-Segmentation](projects/02-customer-segmentation/README.md) |
 | Bike demand | [Bike-Demand](projects/03-bike-demand/README.md) |
+| Pasilla RNA-seq | [Pasilla-RNAseq](projects/07-pasilla-rnaseq/README.md) |
 | Air quality | [Air-Quality](projects/05-python-air-quality/README.md) |
 | Diagnostic risk classification | [Diagnostic-Risk-Classification](projects/08-diagnostic-risk-classification/README.md) |
 | Bank campaign propensity | [Bank-Campaign-Propensity](projects/09-bank-campaign-propensity/README.md) |
@@ -63,7 +66,7 @@ conda activate Retail-Analytics
 python run.py
 ```
 
-Open that project folder in VS Code and choose its matching environment with **Python: Select Interpreter**. Run `python run.py --show` to view its chart. The default run redraws saved analysis results; `python run.py --refresh` downloads the source data and recomputes the analysis. Each project's README explains its data, commands and checks, with a cursor-free VS Code screenshot and verification log. If the environment already exists, use `conda env update -f environment.yml --prune` instead of creating it again.
+Open that project folder in VS Code and choose its matching environment with **Python: Select Interpreter**. Run `python run.py --show` to view its chart. The default run redraws saved analysis results; `python run.py --refresh` downloads the source data and recomputes the analysis. Each project's README explains its data, commands and checks, with VS Code screenshots showing Git Bash runs and saved charts. If the environment already exists, use `conda env update -f environment.yml --prune` instead of creating it again.
 
 The Excel workbook and R projects retain their own setup instructions on their project pages. The [existing VS Code notebooks](docs/vscode/README.md) remain available as another way to explore the original analyses; their notebook-specific dependencies and R requirements are described there.
 

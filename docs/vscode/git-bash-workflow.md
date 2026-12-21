@@ -44,4 +44,4 @@ git push origin main
 git status -sb
 ```
 
-Installed environments, downloaded raw data, credentials and local caches stay out of Git. A clean final status and matching local/remote commit confirm that the upload finished. Screenshots in the gallery show real saved-report runs and the resulting charts in VS Code.
+Installed environments, downloaded raw data, credentials and local caches stay out of Git. A clean final status and matching local/remote commit confirm that the upload finished.

@@ -32,7 +32,7 @@ def main():
     destination = ROOT / "results" / filename
     fig.savefig(destination, dpi=140)
     print("Validated results:", checks)
-    print("Chart:", destination)
+    print("Chart:", destination.relative_to(ROOT))
     if args.show:
         plt.show()
     else:

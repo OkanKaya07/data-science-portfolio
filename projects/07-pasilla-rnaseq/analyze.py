@@ -14,6 +14,7 @@ SOURCE = "https://raw.githubusercontent.com/bioc/pasilla/3c91e8df8add3549129e46b
 
 
 def input_file(name, blob_sha):
+    """Download a pinned study file if needed and verify its original content."""
     DATA.mkdir(exist_ok=True)
     path = DATA / name
     if not path.exists():
@@ -25,6 +26,7 @@ def input_file(name, blob_sha):
 
 
 def main():
+    """Recompute sample PCA and descriptive contrasts from the study counts."""
     OUT.mkdir(exist_ok=True)
     counts = pd.read_csv(input_file("pasilla_gene_counts.tsv", "2b97b671474cc8a22e934ed3466d16d8726b25fd"), sep="\t", index_col=0)
     meta = pd.read_csv(input_file("pasilla_sample_annotation.csv", "05cfa1573c8294093429a4ff21ec3556287f4c53"))
@@ -56,6 +58,7 @@ def main():
     samples.rename_axis("sample").to_csv(OUT / "samples.csv", float_format="%.4f")
     # Inline SVG has no plotting dependency. Labels identify each sample directly.
     def scale(values, lo, hi):
+        """Map sample coordinates into the SVG plotting area."""
         return lo + (hi-lo) * (values-values.min()) / np.ptp(values)
     colors = {"treated":"#a84219", "untreated":"#245d89"}
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img"><title>Sample PCA of Pasilla RNA-seq counts</title><rect width="760" height="420" fill="white"/>',

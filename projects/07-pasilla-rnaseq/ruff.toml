@@ -1,0 +1,7 @@
+target-version = "py312"
+line-length = 100
+extend-exclude = ["notebooks", "*.ipynb"]
+
+# Start with errors that can prevent Python from running.
+[lint]
+select = ["E9", "F63", "F7", "F82"]

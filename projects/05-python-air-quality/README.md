@@ -30,7 +30,7 @@ conda activate Air-Quality
 python run.py
 ```
 
-Create the environment once; on later visits, just activate it. Choose **Air-Quality** with **Python: Select Interpreter** too.
+Create the environment once; on later visits, just activate it. For an existing environment, run `conda env update -f environment.yml --prune`. Choose **Air-Quality** with **Python: Select Interpreter** too.
 
 The default run checks saved reports and writes the chart to `results/`. Open the PNG in VS Code, or use `python run.py --show` for a figure window. To recompute the analysis from its source data, use `python run.py --refresh`. [More setup help](../../docs/vscode/git-bash-workflow.md).
 
